@@ -228,6 +228,3 @@ with st.expander("Learn more about this model and its training", expanded=False)
     }
     df_150m = pd.DataFrame(data_150m)
     st.dataframe(df_150m.set_index('Class'))
-
-
-}
