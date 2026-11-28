@@ -258,8 +258,9 @@ _This plot shows the separability of positive and negative classes in a 2D UMAP 
 
 ## Sequence Redundancy Reduction & Benchmark Evaluation
 
-### Motivation & Methodology
 In protein classification tasks, random train/test splits frequently suffer from **sequence leakage**—where test sequences share high sequence similarity with training homologs. Under random splitting, simple alignment-based search can yield deceptively high performance through direct memorization.
+
+### Methodology
 
 To evaluate genuine out-of-distribution biological generalization, we established a rigorous redundancy reduction pipeline:
 1. **Cross-set Homology Filtering:** Using sensitive **Diamond BLASTp** against the 47,131 training sequences, all test sequences sharing $\ge 40\%$ and $\ge 30\%$ global sequence identity were removed.
@@ -279,7 +280,6 @@ We benchmarked the fine-tuned ESM-2 models against four reference bioinformatics
 4. **Amino Acid Composition (AAC) + Logistic Regression:** 20-dimensional amino acid composition fitted with regularized logistic regression.
 5. **Majority Class Baseline:** Predicts the most prevalent training class.
 
----
 
 ### Benchmark Comparison Across Non-Redundant Splits
 
@@ -294,7 +294,6 @@ We benchmarked the fine-tuned ESM-2 models against four reference bioinformatics
 | **AVP-ESM2-35m (35M params)** | **96.38% (F1: 96.3%)** | **96.30% (F1: 96.3%)** | **96.11% (F1: 96.1%)** | **96.07% (F1: 96.1%)** |
 | **AVP-ESM2-150m (150M params)** | **95.93% (F1: 95.9%)** | **95.82% (F1: 95.8%)** | **95.14% (F1: 95.1%)** | **95.02% (F1: 95.0%)** |
 
----
 
 ### Detailed Multi-Metric Profile (NR 40% Split, N=1,106)
 
@@ -307,53 +306,41 @@ We benchmarked the fine-tuned ESM-2 models against four reference bioinformatics
 | **AVP-ESM2-35m** | **96.38%** | **96.33%** | **96.35%** | **96.71%** | **95.99%** | **98.67%** | **98.92%** |
 | **AVP-ESM2-150m** | **95.93%** | **95.87%** | **95.89%** | **96.30%** | **95.49%** | **98.75%** | **99.04%** |
 
----
 
 ### Benchmark Figures & Visualizations
 
 The following diagnostic plots illustrate the benchmark findings across all non-redundant splits:
 
 #### 1. Grouped Bar Chart Comparison
-![Benchmark Grouped Bars](.plots/benchmark_plots/1_benchmark_grouped_bars.png)
+![Benchmark Grouped Bars](benchmarks/1_benchmark_grouped_bars.png)
 
 _Side-by-side comparison of overall Accuracy (A) and Macro F1-score (B) across non-redundant splits (40% and 30% sequence identity cutoffs) for fine-tuned ESM-2 models and reference baselines._
 
----
 
 #### 2. Generalization Trajectory Across Redundancy Cutoffs
-![Homology Trajectory](.plots/benchmark_plots/2_homology_collapse_trajectory.png)
+![Homology Trajectory](benchmarks/2_homology_collapse_trajectory.png)
 
 _Accuracy trajectory across non-redundant splits. While homology search (Diamond BLASTp) collapses by >34 percentage points down to 62.45% at the 30% identity threshold, ESM-2 models maintain stable, robust performance (>94.4%)._
 
----
-
 #### 3. Balanced Performance Profile (Area Under Curves & Class F1)
-![Balanced Performance Profile](.plots/benchmark_plots/3_sequence_identity_leakage_distribution.png)
+![Balanced Performance Profile](benchmarks/3_sequence_identity_leakage_distribution.png)
 
 _Area Under the ROC and Precision-Recall Curves (A) and class-specific F1-scores for virulent and non-virulent proteins (B) on the Non-Redundant 40% split._
 
----
-
 #### 4. Normalized Confusion Matrices Grid
-![Confusion Matrices Grid](.plots/benchmark_plots/4_confusion_matrices_grid.png)
+![Confusion Matrices Grid](benchmarks/4_confusion_matrices_grid.png)
 
 _Normalized $2 \times 2$ confusion matrices comparing prediction error distributions between Diamond BLASTp and fine-tuned ESM-2 models (8M, 35M, and 150M) on the Non-Redundant 40% split._
 
----
-
 #### 5. Multi-Metric Radar Comparison
-![Radar Multi-Metric Profile](.plots/benchmark_plots/5_radar_multimetric_profile.png)
+![Radar Multi-Metric Profile](benchmarks/5_radar_multimetric_profile.png)
 
 _Six-axis radar comparison (Accuracy, Balanced Accuracy, Macro F1, Virulent F1, Non-Virulent F1, and ROC-AUC) demonstrating the comprehensive performance margin of ESM-2 models over baseline methods._
 
----
-
 #### 6. ESM-2 Parameter Scaling Dynamics
-![Model Scaling Dynamics](.plots/benchmark_plots/6_model_scaling_dynamics.png)
+![Model Scaling Dynamics](benchmarks/6_model_scaling_dynamics.png)
 
 _Classification accuracy as a function of ESM-2 parameter count (8M, 35M, 150M) across cross-set and clustered non-redundant evaluation splits._
-
----
 
 ### Key Benchmark Findings
 
@@ -361,8 +348,6 @@ _Classification accuracy as a function of ESM-2 parameter count (8M, 35M, 150M) 
 2. **ESM-2 Models Learn True Evolutionary Representations:** Unlike alignment lookups or sequence composition models, fine-tuned ESM-2 transformers capture non-linear structural and functional motifs, retaining **$\ge 94.4\%$ accuracy and $\ge 98\%$ ROC-AUC** even below 30% sequence identity.
 3. **Optimal Model Capacity at 35M Parameters:** The **AVP-ESM2-35m** checkpoint achieved the highest generalization score across all benchmarks (**96.38%** on NR 40%, **96.11%** on NR 30%).
 4. **Fast and Lightweight Inference with 8M:** The compact **AVP-ESM2-8m** model delivers **95.30%** accuracy on non-redundant proteins, providing a highly efficient option for rapid large-scale proteome screening.
-
----
 
 ## Acknowledgements
 
@@ -381,3 +366,4 @@ I would like to express my gratitude to the following organizations and projects
 ## Licensing
 
 This project is licensed under the **GNU Lesser General Public License v2.1 (LGPL-2.1)**.
+
